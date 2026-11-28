@@ -2,7 +2,7 @@
 
 CURATOR is a Windows PowerShell application for analyzing, validating, reconstructing, and organizing emulation collections using DAT-based authority data.
 
-The current public release is **CURATOR v2.5.0-beta.2**.
+The current public release is **CURATOR v2.5.0-beta.3**.
 
 CURATOR v2 is a major architectural overhaul. It replaces the principal
 in-memory processing paths with persistent, indexed SQLite authority,
@@ -71,7 +71,7 @@ Document every action so collections can be reviewed, reconciled, and maintained
 
 ## Current Status
 
-CURATOR is currently available as **v2.5.0-beta.2**.
+CURATOR is currently available as **v2.5.0-beta.3**.
 
 CURATOR currently has **zero deferred items**. Development of **v2.5.xx** has
 started, and current work is in progress. Follow the [upcoming changes](https://myorganizerhq.com/upcoming)
@@ -87,7 +87,7 @@ The closed v1 release line remains permanently available and will receive no
 further development or release changes.
 
 Download the current beta and verify its published SHA-256 checksum on the
-[authoritative GitHub Release](https://github.com/Jiraiya1969/myOrganizer-CURATOR/releases/tag/v2.5.0-beta.2).
+[authoritative GitHub Release](https://github.com/Jiraiya1969/myOrganizer-CURATOR/releases/tag/v2.5.0-beta.3).
 
 Every published version remains available in the
 [public release archive](https://myorganizerhq.com/releases). See the
@@ -107,7 +107,7 @@ covers first-run setup, collection organization, output folders, incomplete
 sets, and reporting. You can also [watch it on YouTube in up to 4K](https://youtu.be/fiA_dmIdXps).
 
 The video reflects the October 31, 2026 development workflow; the PDF guides
-accompany v2.5.0-beta.2. CURATOR is still in beta and continues to evolve.
+accompany v2.5.0-beta.3. CURATOR is still in beta and continues to evolve.
 Follow the documentation supplied with your version.
 
 ---
