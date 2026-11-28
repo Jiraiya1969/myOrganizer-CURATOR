@@ -1,8 +1,61 @@
-# CURATOR v2.5.0-beta.2 Changelog
+# CURATOR v2.5.0-beta.3 Changelog
 
-Last updated: November 1, 2026
+Last updated November 28, 2026
 
-This changelog records user-facing changes and limitations by release. Earlier sections retain their original release history.
+## v2.5.0-beta.3 — November 28, 2026
+
+**Every BETA release requires a complete database reset. Backward compatibility between BETA releases is not guaranteed.**
+
+The included November 27 operator guides and November 28 Core API handbook retain their validated version labels. This changelog covers beta.3 changes.
+
+### Milestone
+
+**Sets held in Incomplete Sets can now join the official collection once complete.** After adding the missing members through CURATOR, choose **A — Audit incomplete sets** in Gateway. The audit uses saved collection records and DAT authority to move eligible sets to their normal output folders and refresh the collection manifest. This includes eligible multi-disc sets stored across separate ZIPs or CHDs.
+
+The action appears when the Incomplete Sets folder exists and DAR is ready. Run it separately from Append and Standard Reporting.
+
+### Added
+
+- Coleco ADAM TOSEC software is routed to format-specific folders, keeping same-named titles in different media formats separate.
+
+### Changed
+
+- CURATOR hashes eligible loose files in parallel at their original paths and reads them there when building the collection. Workspace cleanup preserves the source files.
+- CURATOR hashes eligible members of ordinary ZIPs directly from the source archive, including ZIPs with multiple files. Organizer streams eligible members into single-file or multi-file output ZIPs. Original ZIPs are preserved.
+- CURATOR hashes eligible 7z and RAR members directly from the original archive during Scan Preparation. Organizer streams eligible members directly into new single-file or multi-file output ZIPs. New multi-file ZIPs can combine eligible loose files read directly from Input with members streamed from ZIP, 7z or RAR without unpacking those members to Workspace.
+- Scan Preparation hashes eligible members inside nested ZIP, 7z and RAR archives, and Organizer can stream them into output ZIPs, including new incomplete-set ZIPs. CURATOR keeps the inner archives it needs in temporary storage and avoids unpacking those members into Workspace.
+- During Append, Organizer can update an existing incomplete-set ZIP using both eligible loose files read directly from Input and members streamed from ZIP, 7z or RAR. It carries over retained members and publishes the completed replacement.
+- CURATOR hashes loose RVZ files and their logical disc contents directly from Input, avoiding an intermediate Workspace copy. Existing RVZ files are published under the collection's output rules with their container bytes intact.
+- CURATOR hashes loose ISO files directly from Input without staging them in Workspace. Organizer continues to apply the existing output rules, including GameCube ISO-to-RVZ conversion.
+- CURATOR hashes and reads loose CDI images directly from Input, avoiding an intermediate copy of the container in Workspace. Existing output routing and track verification continue to apply.
+- CURATOR hashes loose GDI descriptors directly from Input and uses the original complete sets for CHD output. CURATOR never packages GDI descriptors in output ZIPs. Descriptors routed for review stay loose.
+- CURATOR copies WBFS images as loose files, including images sent to Needs Attention. An older plan that calls for a WBFS ZIP must be rebuilt before it can run.
+- Scan Preparation saves verified results as each eligible ZIP finishes, including ZIPs with multiple members. An interrupted run can resume from saved results.
+- Scan Preparation stages Nintendo DS files that need padding verification during the same archive read it uses for hashing. The elapsed timer keeps updating during this work.
+- Scan Preparation shows a live spinner and elapsed time while standalone files are being prepared, including between completed batches.
+- Scan Preparation checks member-level Workspace destinations only for archive jobs that need staging. Archive progress shows accepted members separately from in-flight results and displays the current activity and its elapsed time.
+- Scan Preparation spends less time planning the contents of large groups of nested archives.
+- Scan Preparation can hash eligible members of mixed ZIP and RAR archives in place while staging disc images and files referenced by disc descriptors. Organizer can publish the eligible members directly from the archive.
+- Scan Preparation stages members of detected solid 7z and RAR archives together so Organizer can reuse them without repeatedly decompressing shared blocks. Eligible members of non-solid archives can still stream directly.
+- Completeness builds the list of protected source paths once while planning output. Organizer indexes prepared archive sources before looking up members for multi-file ZIPs. This reduces repeated work when planning large collections.
+- Scan Preparation shows live progress for in-place ZIP hashing and distinguishes it from archive staging. Matching, DAT Validation, Assembly, and Completeness reuse data already prepared for the current run.
+- Organizer groups eligible source archive reads when building single-file ZIPs. Fresh streamed ZIPs and CDI tracks use evidence collected by the writer. Resume checks previously written outputs where recovery requires it.
+- File and archive-member hashing computes MD5 alongside SHA-1 where CURATOR reads the content directly. DAT matching and authority rules retain their existing behavior.
+- DAT Discovery shows live progress while verifying Redump CUE files and checking whether the saved DAT catalogue can be reused when no new DATs are present.
+- When Platform Preparation finds a platform missing from the catalogue, CURATOR shows how to send the platform XML and related DATs for review. Acknowledging the notice stops the run and returns interactive Gateway to the main menu.
+
+- Gateway Organize offers Append whenever the collection output contains any entry, including an empty folder.
+- File Discovery captures existing output metadata in one pass when appending to a collection.
+- Gateway Organize can reuse a completed Append plan when the previous Append found every planned output already present and the source contents, reference data, policies, and destination inventory still match. An eligible repeat verifies the inputs and finishes without rebuilding the plan or running Organizer.
+- Organizer keeps the ZIP count visible and shows a spinner, elapsed time, and current activity while preparing, writing, and recording ZIP batches.
+- Standard Reporting reuses validated reference data when rebuilding reports after collection changes. Outdated or unavailable prepared data is refreshed before use.
+- The report viewer puts Expected, Collected, and Missing on one row, aligns counts, and separates sections with dividers. Viewer formatting changes no longer trigger a rebuild of saved reports.
+- FullAudit reduces routine progress logging while retaining visible progress, completion messages and error reporting.
+- FullAudit limits intermediate file-hashing updates to four per second, while showing file-start and completion immediately.
+- A failed hashing-progress update no longer causes an additional crash during error cleanup.
+- The User, Admin, and Quick Start guides explain how CURATOR can start with an unorganized collection of mixed files and nested archives and reduce hands-on sorting time even when a run takes a while.
+
+---
 
 ## v2.5.0-beta.2 - 2026-11-01
 
