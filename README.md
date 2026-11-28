@@ -73,12 +73,14 @@ Document every action so collections can be reviewed, reconciled, and maintained
 
 CURATOR is currently available as **v2.5.0-beta.3**.
 
-CURATOR currently has **zero deferred items**. Development of **v2.5.xx** has
-started, and current work is in progress. Follow the [upcoming changes](https://myorganizerhq.com/upcoming)
+CURATOR currently has **zero deferred items**. Development continues on
+**v2.5.xx**. Follow the [upcoming changes and planning history](https://myorganizerhq.com/upcoming)
 and [development status and roadmap history](https://github.com/Jiraiya1969/myOrganizer-CURATOR/issues/3).
 
-This beta expands platform support, incomplete-set handling, payload reuse,
-reporting and disc recovery, with updated operator documentation.
+Beta.3 adds an audit action that moves eligible completed Incomplete Sets into
+the official collection. It also improves direct archive processing, nested
+archives, interrupted-scan recovery, Append, progress displays and reporting,
+with updated operator documentation.
 **Every BETA release requires a complete database reset. Backward compatibility
 between BETA releases is not guaranteed.** MAME remains very early and experimental;
 continue using clrmame for MAME collections. See the [complete changelog](CHANGELOG.md).
@@ -107,7 +109,9 @@ covers first-run setup, collection organization, output folders, incomplete
 sets, and reporting. You can also [watch it on YouTube in up to 4K](https://youtu.be/fiA_dmIdXps).
 
 The video reflects the October 31, 2026 development workflow; the PDF guides
-accompany v2.5.0-beta.3. CURATOR is still in beta and continues to evolve.
+accompany v2.5.0-beta.3. The November 27 operator guides retain their validated
+beta.2 edition labels, as explained in the beta.3 changelog.
+CURATOR is still in beta and continues to evolve.
 Follow the documentation supplied with your version.
 
 ---
