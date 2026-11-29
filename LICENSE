@@ -678,7 +678,7 @@ Public License instead of this License.  But first, please read
 
 ==============================================================================
 CURATOR THIRD-PARTY LICENSES, COPYRIGHTS AND SOURCE ACCESS
-Updated November 1, 2026 — CURATOR v2.5.0-beta.2
+Updated November 28, 2026 — CURATOR v2.5.0-beta.3
 ==============================================================================
 
 CURATOR was created, architected and is managed by Miguel A. Ortiz.
@@ -746,15 +746,15 @@ Redistributing GPL, AGPL, LGPL, or commercially licensed components can impose
 requirements beyond attribution. The corresponding publisher terms and source
 availability obligations must be satisfied by the distributor.
 
-## Current CURATOR v2.5.0-beta.2 source companions
+## Current CURATOR v2.5.0-beta.3 source companions
 
-This local package supplies version-matched Aaru, chdman and third-party source
+This release supplies version-matched Aaru, chdman and third-party source
 companions alongside the application and checksums. Its unofficial chdman build
 is 0.289-CURATOR.12-poc; the exact source commit, build inputs and binary SHA-256
 are bound by its SOURCE_MAPPING.json and release binding. Earlier asset names
 below identify historical source packages for unchanged components; the new
-companions preserve those source bytes and add explicit beta.2 release bindings.
-No publication or new dependency build is implied. All original license texts,
+companions preserve those source bytes and bind them to beta.3.
+The beta.3 companions use the existing dependency builds. All original license texts,
 credits, unofficial status and MAMEdev non-affiliation remain controlling.
 
 ## Modified MAME chdman
