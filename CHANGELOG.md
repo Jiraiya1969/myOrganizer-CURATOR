@@ -6,7 +6,7 @@ Last updated November 28, 2026
 
 **Every BETA release requires a complete database reset. Backward compatibility between BETA releases is not guaranteed.**
 
-The included November 27 operator guides and November 28 Core API handbook retain their validated version labels. This changelog covers beta.3 changes.
+The corrected beta.3 package includes four November 28 operator guides labeled v2.5.0-beta.3 and an updated November 28 Core API handbook. The packaged changelog still refers to the earlier November 27 guides.
 
 ### Milestone
 

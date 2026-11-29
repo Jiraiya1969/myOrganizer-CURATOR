@@ -109,8 +109,8 @@ covers first-run setup, collection organization, output folders, incomplete
 sets, and reporting. You can also [watch it on YouTube in up to 4K](https://youtu.be/fiA_dmIdXps).
 
 The video reflects the October 31, 2026 development workflow; the PDF guides
-accompany v2.5.0-beta.3. The November 27 operator guides retain their validated
-beta.2 edition labels, as explained in the beta.3 changelog.
+accompany v2.5.0-beta.3. The four operator guides in the corrected package
+are dated November 28 and labeled v2.5.0-beta.3.
 CURATOR is still in beta and continues to evolve.
 Follow the documentation supplied with your version.
 
