@@ -891,32 +891,113 @@ body:has(.inner-page) {
 }
 
 @media (max-width: 680px) {
+    .header {
+        display: grid;
+        gap: 12px;
+        padding: 14px 0 8px;
+    }
+
+    .header nav {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0 8px;
+        font-size: 11px;
+    }
+
+    .header nav a {
+        display: flex;
+        align-items: center;
+        min-height: 40px;
+        letter-spacing: 0;
+    }
+
+    .header nav a[href="/documentation/"] {
+        grid-column: span 2;
+    }
+
+    body > header::before {
+        height: 17px;
+    }
+
     .hero {
         background-image: none;
     }
 
     .hero-grid {
         grid-template-columns: minmax(0, 1fr);
-        gap: 25px;
+        gap: 18px;
+        padding: 0 0 26px;
     }
 
     .hero h1 {
-        font-size: clamp(34px, 10.8vw, 49px);
+        margin: 14px 0 16px;
+        font-size: clamp(31px, 9.5vw, 46px);
     }
 
-    .hero-grid::after {
+    .hero-grid::before,
+    .page-shell::before {
         content: "";
-        min-height: 230px;
-        background: linear-gradient(90deg, #081711, transparent 35%),
-            var(--holiday-room) right center / auto 100% no-repeat;
+        display: block;
+        min-height: clamp(125px, 37vw, 190px);
+        background: linear-gradient(90deg, #081711, transparent 48%),
+            var(--holiday-room) right 42% / auto 156% no-repeat;
+        border-bottom: 1px solid #745b3d;
+    }
+
+    .hero-copy .vanity-card {
+        margin-bottom: 22px;
+        line-height: 1.6;
+    }
+
+    .vanity-actions {
+        gap: 3px 14px;
     }
 
     body:has(.inner-page) {
-        background-image:
-            linear-gradient(0deg, #08131c 0%, transparent 64%),
-            linear-gradient(90deg, #08131cef, #08131c70),
-            var(--holiday-room);
-        background-size: 100% 510px, 100% 510px, auto 510px;
+        background-image: none;
+    }
+
+    .page-shell {
+        display: block;
+        padding-top: 0;
+    }
+
+    .page-shell::before {
+        min-height: clamp(100px, 29vw, 150px);
+        margin-bottom: 16px;
+        background-image: linear-gradient(90deg, #08131c, transparent 48%), var(--holiday-room);
+    }
+
+    .side-index {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 0 12px;
+        margin-bottom: 24px;
+        padding-top: 0;
+        border-top: 0;
+    }
+
+    .side-index .eyebrow {
+        flex-basis: 100%;
+        margin-bottom: 3px;
+    }
+
+    .side-index a {
+        margin: 0;
+        padding: 7px 0;
+        font-size: 12px;
+    }
+
+    .side-index .page-art {
+        display: none;
+    }
+
+    .inner-page > h1 {
+        margin: 9px 0 17px;
+        font-size: clamp(31px, 8.8vw, 45px);
+        line-height: 1.12;
+        letter-spacing: -0.02em;
     }
 }
 
