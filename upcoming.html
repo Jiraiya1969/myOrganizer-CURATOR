@@ -12,37 +12,87 @@
 
 <link rel="stylesheet" href="/site.css?v=cursor-1">
 </head>
-<body><a class="skip" href="#main">Skip to content</a><header><div class="wrap header"><a class="brand" href="/"><small>myOrganizer</small>CURATOR<span class="brand-cursor" aria-hidden="true">▮</span></a><nav aria-label="Main navigation"><a href="/">Home</a><a class="workbench-nav" href="/#development">Workbench</a><a href="/releases">Releases</a><a href="/changelog">Changelog</a><a href="/upcoming" aria-current="page">Upcoming</a><a href="/documentation/">Documentation</a><a href="/about">About</a></nav></div></header><div class="wrap page-shell"><aside class="side-index"><div class="eyebrow">03 / Workbench</div><a href="#planning-notice-title">What we're working on</a><a href="#planned-adding">Adding</a><a href="#planned-changing">Changing</a><a href="#current-milestone">Previous beta.3 planning</a><a href="#adding">Previous adding</a><a href="#changing">Previous changing</a><a href="#removing">Previous removing</a></aside><main class="inner-page" id="main">
+<body><a class="skip" href="#main">Skip to content</a><header><div class="wrap header"><a class="brand" href="/"><small>myOrganizer</small>CURATOR<span class="brand-cursor" aria-hidden="true">▮</span></a><nav aria-label="Main navigation"><a href="/">Home</a><a class="workbench-nav" href="/#development">Workbench</a><a href="/releases">Releases</a><a href="/changelog">Changelog</a><a href="/upcoming" aria-current="page">Upcoming</a><a href="/documentation/">Documentation</a><a href="/about">About</a></nav></div></header><div class="wrap page-shell"><aside class="side-index"><div class="eyebrow">03 / Workbench</div><a href="#planning-notice-title">What we're working on</a><a href="#planned-milestone">Append milestone</a><a href="#planned-adding">Adding</a><a href="#planned-changing">Changing</a><a href="#planned-ahead">What’s ahead</a><a href="#current-milestone">Previous beta.3 planning</a><a href="#adding">Previous adding</a><a href="#changing">Previous changing</a><a href="#removing">Previous removing</a></aside><main class="inner-page" id="main">
         <div class="eyebrow">CURATOR Planning Record</div>
         <h1>Upcoming Changes &amp; Planning History</h1>
         <p class="updated-on">
             Updated On:
-            <time datetime="2026-12-07T09:31:53-05:00">December 7, 2026 at 9:31 AM EST</time>
+            <time datetime="2026-12-11T19:58:56-05:00">December 11, 2026 at 7:58 PM EST</time>
         </p>
 
         <section class="planning-notice" aria-labelledby="planning-notice-title"><h2 id="planning-notice-title">What We're Working On</h2><p>CURATOR v2.5.0-beta.3 is published. The following changes are planned for the next release.</p><p>Every BETA release requires a complete database reset. Read the <a href="/changelog#v2-5-0-beta-3">beta.3 changelog</a> for released behavior.</p></section>
 
-<section aria-labelledby="planned-adding"><h2 id="planned-adding">Adding</h2><ul>
-<li>Import arcade ROM and CHD definitions from compatible MAME <code>-listxml</code> exports, including required parent ROMs and BIOS files. Standalone arcade CHDs that need review are written as individual files. <a href="https://docs.mamedev.org/usingmame/aboutromsets.html">MAME ROM and set documentation</a></li>
-<li>Match Wii RVZ images against disc DATs by checking the decoded disc hashes. Matched files stay in RVZ format.</li>
-<li>Match Wii <code>.nkit.iso</code> and <code>.nkit.gcz</code> images against disc DATs when the included NKit 3.2.2 CLI can verify their expansion.</li>
-<li>Match PlayStation Portable CSO images through NKit. CSO files stay loose, including in <strong>Needs Attention</strong>.</li>
-<li>Verify PlayStation 3 game folders against IRD references and rebuild verified folders as <strong>Official</strong> ISOs. When an exact Redump rebuild is possible, CURATOR verifies the encrypted ISO as it writes it, uses the DAT filename, and counts the result as retail in Standard Reporting. When CURATOR can only rebuild from the verified game files, the ISO still appears under <strong>Official</strong> and exact Redump credit is withheld.</li>
-<li>Accept more Sony DAT entries, including Redump BIOS entries, PSP ROM metadata, and Libretro PS3 PSN language fields. Recognize Sony Electronic Book, PocketStation, SMC-777, and Sony publications.</li>
-<li>Recover Redump CUE sheets from trusted archives when CURATOR finds a unique match in the active DAT.</li>
-</ul></section>
-<section aria-labelledby="planned-changing"><h2 id="planned-changing">Changing</h2><ul>
-<li>On a fresh database, Gateway offers <strong>1 — Full run</strong> and <strong>2 — Full run with pause</strong> when the platform and DAT sources are ready. Both options prepare the DAT reference data before organizing files. Gateway prompts for missing sources.</li>
-<li><strong>Collection Coverage Reports now show one DAT per page.</strong> In Gateway, press <strong>R</strong>, choose a company, then choose a platform. If a platform has several DATs, you can browse each one separately. Each page shows how many sets that DAT expects, how many you’ve collected, and how many are missing. <strong>Missing By Media Type</strong> and <strong>Missing By Region</strong> show where the gaps are for that DAT. The page also shows the source and version when available and labels MAME software lists.</li>
-<li>Find <strong>A — Audit incomplete sets</strong> under <strong>Inspection</strong>, below <strong>Current status</strong>.</li>
-<li>Keep ordinary ISOs as loose files. In <strong>Append</strong>, CURATOR can retain a verified PS3 ISO when the planned output matches it, including when a loose ISO and a verified folder both match the same exact Redump disc image.</li>
-<li><strong>Clear</strong> checks for destination conflicts in the current output plan. <strong>Append</strong> can retain existing files that still match the planned outputs.</li>
-<li>Repeat collection runs reuse unchanged DAT and media results. If media parsing rules change, CURATOR rechecks the media and retains prior matches that still apply. Assembly limits its catalogue checks to relevant sets and their required dependencies.</li>
-<li>Collection placement and reports use categories declared in the DAT or assigned by configured tags and routing rules. Items default to <strong>Games</strong> when no category applies. Reports show <strong>Missing By Media Type</strong> before <strong>Missing By Region</strong> and identify <strong>Collectibles</strong> and system subtypes where available.</li>
-<li>Use <strong>USA</strong> for items whose region cannot be determined. Explicit region information and existing rules for files placed at the collection root still apply.</li>
-<li>Show progress while preparing standalone files and ISOs, clearing output, transferring PS3 disc updaters, checking files for retention, and comparing collection contents with DATs. Assembly shows its current placement step and elapsed time.</li>
-<li>When DAT Discovery stops, show the affected file and failed operation, including the line number for malformed XML when available. Matching explains how to proceed when DAT reference data is missing. If Organizer continues after a write failure, it shows the affected destination.</li>
-</ul></section>
+<section class="planning-notice" aria-labelledby="planned-milestone">
+<h2 id="planned-milestone">Milestone — Any Append run can complete an incomplete set</h2>
+<p>During every Append run, CURATOR checks whether any file being processed can complete an eligible set already in <strong>Incomplete Sets</strong>. If the set is now complete, CURATOR verifies it, places it in its normal collection location, and updates the manifest. This includes eligible multi-disc sets stored across separate ZIPs or CHDs.</p>
+<p>This happens automatically as part of Append in the upcoming beta, replacing the separate <strong>A — Audit incomplete sets</strong> action used in <strong>v2.5.0-beta.3</strong>.</p>
+</section>
+<section aria-labelledby="planned-adding"><h2 id="planned-adding">Adding</h2>
+<ul>
+<li>Import arcade ROM and CHD definitions from compatible MAME <code>-listxml</code> exports, including required parent ROMs and BIOS files. Standalone arcade CHDs that need review are written as individual files. <a href="https://docs.mamedev.org/usingmame/aboutromsets.html">MAME ROM and set documentation</a>
+</li>
+<li>Match Wii RVZ images against disc DATs by checking the decoded disc hashes. Matched files stay in RVZ format.
+</li>
+<li>Match Wii <code>.nkit.iso</code> and <code>.nkit.gcz</code> images against disc DATs when the included NKit 3.2.2 CLI can verify their expansion.
+</li>
+<li>Match PlayStation Portable CSO images through NKit. CSO files stay loose, including in <strong>Needs Attention</strong>.
+</li>
+<li>Verify PlayStation 3 game folders against IRD references and rebuild verified folders as <strong>Official</strong> ISOs. When an exact Redump rebuild is possible, CURATOR verifies the encrypted ISO as it writes it, uses the DAT filename, and counts the result as retail in Standard Reporting. When CURATOR can only rebuild from the verified game files, the ISO still appears under <strong>Official</strong> and exact Redump credit is withheld.
+<ul>
+<li>IRD lookup requires internet access. Verification and exact reconstruction require the Windows x64 .NET 10 runtime. If the IRD server is unreachable, CURATOR lists the affected folders, skips their ISO rebuilds, and continues with the rest of the collection. Other folders that need review can be written as ISOs under <strong>Needs Attention</strong>. <a href="https://dotnet.microsoft.com/en-us/download/dotnet/10.0">.NET 10 runtime downloads</a></li>
+<li>If a folder is missing its bundled disc updater, CURATOR can look for the updater in the configured firmware catalogue and check its size and MD5 before use. <code>VerifiedFirmwareMissing</code> means the game files passed IRD verification and the folder lacks the bundled updater. RPCS3 uses the PS3 system firmware installed separately in the emulator. <a href="https://rpcs3.net/quickstart">RPCS3 firmware setup</a></li>
+<li>To use an encrypted Redump ISO in RPCS3, place the matching <code>.dkey</code> or <code>.key</code> file next to the ISO with the same base name. RPCS3 also accepts a decrypted ISO. <a href="https://github.com/RPCS3/rpcs3/pull/18498">RPCS3 encrypted ISO support</a></li>
+</ul>
+</li>
+<li>Accept more Sony DAT entries, including Redump BIOS entries, PSP ROM metadata, and Libretro PS3 PSN language fields. Recognize Sony Electronic Book, PocketStation, SMC-777, and Sony publications.
+</li>
+<li>Recover Redump CUE sheets from trusted archives when CURATOR finds a unique match in the active DAT.
+</li>
+</ul>
+</section>
+<section aria-labelledby="planned-changing"><h2 id="planned-changing">Changing</h2>
+<ul>
+<li>Keep the review reason alongside the mapped platform folder or MAME software-list hierarchy when files go to <strong>Needs Attention</strong>.
+</li>
+<li>Standalone console spinners used during stage execution leave a completion line naming the operation when it succeeds.
+</li>
+<li>The collection manifest lists verified <strong>Needs Attention</strong> and <strong>Incomplete Sets</strong> outputs in its review section. These files do not count toward collection coverage.
+</li>
+<li>Matching shows a progress bar for PS3 folder verification, with the current folder and processing step.
+</li>
+<li>Keep the platform or MAME software-list hierarchy when routing conflicts and incomplete sets. Unofficial MAME sets appear under their company’s <strong>01_Unofficial</strong> folder.
+</li>
+<li>Use the normal platform or category folder for USA titles, including titles that default to USA. The reports still show USA as the region.
+</li>
+<li>Assembly shows the current CHD filename and the completed file count while hashing CHDs needed for the output plan.
+</li>
+<li><strong>Collection Coverage Reports now show one DAT per page.</strong> In Gateway, press <strong>R</strong> to see the total companies and DAT reports, then choose a company to see its platform and DAT report totals. If a platform has several DATs, you can browse each one separately. Each page shows how many sets that DAT expects, how many you’ve collected, and how many are missing. <strong>Missing By Media Type</strong> and <strong>Missing By Region</strong> show where the gaps are for that DAT. The page also shows the source and version when available and labels MAME software lists.
+</li>
+<li><strong>Keep DAT originals in History.</strong> DAT Discovery checks archived files before removing verified loose copies. CURATOR uses the History ZIPs when it needs to look up an exact DAT definition. Keep those archives with the database.
+</li>
+<li>On a fresh database, Gateway offers <strong>1 — Full run</strong> and <strong>2 — Full run with pause</strong> when the platform and DAT sources are ready. Both options prepare the DAT reference data before organizing files. Gateway prompts for missing sources.
+</li>
+<li>Keep ordinary ISOs as loose files. In <strong>Append</strong>, CURATOR can retain a verified PS3 ISO when the planned output matches it, including when a loose ISO and a verified folder both match the same exact Redump disc image.
+</li>
+<li><strong>Clear</strong> checks for destination conflicts in the current output plan. <strong>Append</strong> can retain existing files that still match the planned outputs.
+</li>
+<li>Repeat collection runs reuse unchanged DAT and media results. If media parsing rules change, CURATOR rechecks the media and retains prior matches that still apply. Assembly limits its catalogue checks to relevant sets and their required dependencies.
+</li>
+<li>Collection placement and reports use categories declared in the DAT or assigned by configured tags and routing rules. Items default to <strong>Games</strong> when no category applies. Reports show <strong>Missing By Media Type</strong> before <strong>Missing By Region</strong> and identify <strong>Collectibles</strong> and system subtypes where available.
+</li>
+<li>Show progress while preparing standalone files and ISOs, clearing output, transferring PS3 disc updaters, checking files for retention, and comparing collection contents with DATs. Assembly shows its current placement step and elapsed time.
+</li>
+<li>When DAT Discovery stops, show the affected file and failed operation, including the line number for malformed XML when available. Matching explains how to proceed when DAT reference data is missing. If Organizer continues after a write failure, it shows the affected destination.
+</li>
+</ul>
+</section>
+<section aria-labelledby="planned-ahead"><h2 id="planned-ahead">What’s ahead</h2>
+<p>This section previews work in progress for CURATOR. Some changes may be available in the next release, while others may take several releases or longer. Each entry explains what needs to happen before you can use it.</p>
+<ul>
+<li><strong>Keep your database when upgrading.</strong> Once an upgrade from your database version has been verified and is available in a release, CURATOR will ask before proceeding and verify a ZIP backup before making changes. The current beta still requires a database reset.
+</li>
+</ul>
+</section>
 
 <details class="release-history"><summary>Previous planning announcement · before v2.5.0-beta.3</summary><p>Historical planning is preserved below. The published beta.3 changelog governs released behavior.</p><section aria-labelledby="current-milestone"><h2 id="current-milestone">Milestone</h2><p><strong>Sets held in Incomplete Sets can now join the official collection once complete.</strong> After adding the missing members through CURATOR, choose <strong>A — Audit incomplete sets</strong> in Gateway. The audit uses saved collection records and DAT authority to move eligible sets to their normal output folders and refresh the collection manifest. This includes eligible multi-disc sets stored across separate ZIPs or CHDs.</p><p>The action appears when the Incomplete Sets folder exists and DAR is ready. Run it separately from Append and Standard Reporting.</p></section>
 <section aria-labelledby="current-adding"><h2 id="current-adding">Adding</h2><ul>
