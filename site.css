@@ -799,51 +799,46 @@ nav a[aria-current="page"] { color:var(--cyan); }
 .inner-page .guide-edition { font-size:12px; color:var(--muted); margin-top:25px; }
 @media(max-width:1050px) { .guide-grid { grid-template-columns:1fr; } }
 
-/* Christmas accents shared by all public pages. */
+/* New Year accents shared by all public pages. */
 :root {
-    --holiday-gold: #ffda94;
-    --holiday-room: url("/assets/images/christmas-collection-room.jpg?v=crt");
+    --new-year-gold: #ffda94;
+    --new-year-room: url("/assets/images/new-year-2027.jpg");
 }
 
 body {
-    background-image: radial-gradient(ellipse at top center, #15382b 0%, transparent 36rem);
+    background-image: radial-gradient(ellipse at top center, #1b2849 0%, transparent 36rem);
 }
 
 body > header {
-    border-bottom-color: #4a805d;
-    background-color: #0e291e;
-    background-image:
-        radial-gradient(circle at 14px 16px, #edf8f4a0 0 1px, transparent 2px),
-        radial-gradient(circle at 30px 39px, #edf8f46b 0 1px, transparent 2px),
-        linear-gradient(100deg, #153a28, #0c231a 55%, #4a1b2b);
-    background-size: 61px 53px, 89px 61px, auto;
+    border-bottom-color: #866c3f;
+    background: linear-gradient(100deg, #10192e, #0a1224 55%, #222139);
 }
 
-body > header::before {
-    content: "";
-    display: block;
-    height: 20px;
-    background:
-        radial-gradient(ellipse 5px 7px at 12px 11px, #fff0d4 0 18%, #ff5e76 38% 75%, #ff5e7666 85%, transparent 100%) 0 0 / 96px 20px repeat-x,
-        radial-gradient(ellipse 5px 7px at 36px 11px, #fff9e1 0 18%, #ffcf6b 38% 75%, #ffcf6b66 85%, transparent 100%) 0 0 / 96px 20px repeat-x,
-        radial-gradient(ellipse 5px 7px at 60px 11px, #efffe7 0 18%, #63e48e 38% 75%, #63e48e66 85%, transparent 100%) 0 0 / 96px 20px repeat-x,
-        radial-gradient(ellipse 5px 7px at 84px 11px, #f7fcff 0 18%, #83d5ff 38% 75%, #83d5ff66 85%, transparent 100%) 0 0 / 96px 20px repeat-x,
-        linear-gradient(#738779, #738779) 0 3px / 100% 1px no-repeat;
+.seasonal-greeting {
+    margin: 0;
+    padding: 7px 12px;
+    border-bottom: 1px solid #866c3f;
+    background: linear-gradient(90deg, #0b1427, #22233a 50%, #0b1427);
+    color: var(--new-year-gold);
+    font: 600 12px/1.3 Consolas, monospace;
+    letter-spacing: .12em;
+    text-align: center;
+    text-transform: uppercase;
 }
 
 body > footer {
-    border-top-color: #4a805d;
-    background-color: #10291f;
-    background-image: linear-gradient(105deg, #153a28, #10291f 62%, #3a1827);
+    border-top-color: #866c3f;
+    background-color: #10182c;
+    background-image: linear-gradient(105deg, #171d33, #10182c 62%, #25223a);
 }
 
 
 .hero {
-    background-color: #081711;
+    background-color: #080f20;
     background-image:
-        linear-gradient(0deg, #081711 0%, transparent 28%),
-        linear-gradient(90deg, #071711 20%, #07171180 57%, transparent 76%),
-        var(--holiday-room);
+        linear-gradient(0deg, #080f20 0%, transparent 28%),
+        linear-gradient(90deg, #080f20 20%, #080f2080 57%, transparent 76%),
+        var(--new-year-room);
     background-position: center, center, right top;
     background-size: cover, cover, auto 100%;
     background-repeat: no-repeat;
@@ -860,20 +855,20 @@ body > footer {
 
 .hero-copy .vanity-card {
     border-color: #a98556;
-    background: linear-gradient(120deg, #301b23, #132b20);
+    background: linear-gradient(120deg, #20243a, #111b30);
 }
 
 .hero-copy .vanity-card-label,
 .inner-page > .eyebrow {
-    color: var(--holiday-gold);
+    color: var(--new-year-gold);
 }
 
 body:has(.inner-page) {
     background-color: #08131c;
     background-image:
         linear-gradient(0deg, #08131c, transparent 66%),
-        linear-gradient(90deg, #08131c 15%, #10231cf2 45%, #0b1d175e 75%, transparent),
-        var(--holiday-room);
+        linear-gradient(90deg, #08131c 15%, #101c34f2 45%, #1019365e 75%, transparent),
+        var(--new-year-room);
     background-position: center top, center top, right top;
     background-size: 100% 635px, 100% 635px, auto 635px;
     background-repeat: no-repeat;
@@ -915,10 +910,6 @@ body:has(.inner-page) {
         grid-column: span 2;
     }
 
-    body > header::before {
-        height: 17px;
-    }
-
     .hero {
         background-image: none;
     }
@@ -939,8 +930,8 @@ body:has(.inner-page) {
         content: "";
         display: block;
         min-height: clamp(125px, 37vw, 190px);
-        background: linear-gradient(90deg, #081711, transparent 48%),
-            var(--holiday-room) right 42% / auto 156% no-repeat;
+        background: linear-gradient(90deg, #080f20, transparent 48%),
+            var(--new-year-room) right 42% / auto 156% no-repeat;
         border-bottom: 1px solid #745b3d;
     }
 
@@ -965,7 +956,7 @@ body:has(.inner-page) {
     .page-shell::before {
         min-height: clamp(100px, 29vw, 150px);
         margin-bottom: 16px;
-        background-image: linear-gradient(90deg, #08131c, transparent 48%), var(--holiday-room);
+        background-image: linear-gradient(90deg, #08131c, transparent 48%), var(--new-year-room);
     }
 
     .side-index {
@@ -998,12 +989,5 @@ body:has(.inner-page) {
         font-size: clamp(31px, 8.8vw, 45px);
         line-height: 1.12;
         letter-spacing: -0.02em;
-    }
-}
-
-@media (forced-colors: active) {
-    body > header::before {
-        height: 3px;
-        background: CanvasText;
     }
 }
